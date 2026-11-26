@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferdoune M Portfolio</title>
+<meta name="description" content="M Ferdoune, entry-level Data Analyst and Power BI Developer in Bengaluru. Open to work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a professional resume-style portfolio, calm, exact and easy for recruiters to scan
+   IDEA a two-column resume: identity card on the left, evidence on the right
+   PICTURE the sidebar profile card with photo, plus a small dashboard thumbnail per project
+   COLOUR white page, navy sidebar #0f2340, one blue accent #2563eb, grey rules
+   TYPE Inter 800 headings + Inter text
+   LAYOUT laptop: fixed 320px sidebar, content column up to 860px; phone: sidebar becomes a top profile header */
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f5f7fa;--ink:#0f172a;--soft:#475569;--line:#e2e8f0;--navy:#0f2340;--navy2:#17305a;--blue:#2563eb;--blue2:#dbe7ff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1220;--bg2:#111a2c;--ink:#e8edf5;--soft:#a3b0c2;--line:#22304a;--navy:#081426;--navy2:#13264a;--blue:#5b8cff;--blue2:#1a2b52}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1220;--bg2:#111a2c;--ink:#e8edf5;--soft:#a3b0c2;--line:#22304a;--navy:#081426;--navy2:#13264a;--blue:#5b8cff;--blue2:#1a2b52}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid #7aa2ff;outline-offset:2px;border-radius:6px}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.15}
+p{margin:0}
+.layout{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:100vh}
+/* sidebar */
+aside{background:var(--navy);color:#fff;position:sticky;top:0;height:100vh;overflow-y:auto;padding:36px 28px;display:flex;flex-direction:column;gap:24px}
+.photo{flex:none;width:148px;height:148px;border-radius:50%;margin:0 auto;position:relative;background:var(--navy2);border:4px solid #fff;box-shadow:0 0 0 4px rgba(255,255,255,.12);overflow:hidden;display:grid;place-items:center}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .ini{font-size:46px;font-weight:800;color:#fff;display:none}
+.photo.noimg img{display:none}
+.photo.noimg .ini{display:block}
+.who{text-align:center}
+.who h1{font-size:28px;font-weight:800}
+.who .t{color:#b9c7dd;font-weight:500;margin-top:6px}
+.otw{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:rgba(34,197,94,.15);color:#86efac;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px}
+.otw i{width:8px;height:8px;border-radius:50%;background:#4ade80}
+.info{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:14px}
+.info li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}
+.info svg{width:18px;height:18px;margin-top:2px;stroke:#8fb0ff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.info a,.info span{color:#e6ecf5;text-decoration:none;overflow-wrap:anywhere}
+.info a:hover{color:#fff;text-decoration:underline}
+.sbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;font-size:15px}
+.sbtn:hover{filter:brightness(1.1)}
+.sbtn.o{background:transparent;border:1px solid #2f4a78;color:#e6ecf5}
+.sbtn.o:hover{border-color:#8fb0ff}
+.btns{display:grid;gap:10px}
+.snav{display:grid;gap:2px;border-top:1px solid #22406e;padding-top:18px}
+.snav a{color:#b9c7dd;text-decoration:none;font-size:15px;font-weight:500;padding:8px 12px;border-radius:8px}
+.snav a:hover,.snav a.on{background:var(--navy2);color:#fff}
+/* main */
+main{padding:clamp(28px,4vw,56px) clamp(16px,4.5vw,64px);max-width:940px;width:100%}
+section{padding-bottom:clamp(36px,4.5vw,52px);margin-bottom:clamp(36px,4.5vw,52px);border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.sh span{width:36px;height:36px;border-radius:9px;background:var(--blue2);display:grid;place-items:center;flex:none}
+.sh svg{width:19px;height:19px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sh h2{font-size:26px;font-weight:800}
+.intro h2{font-size:clamp(30px,3.6vw,40px);font-weight:800;line-height:1.12}
+.intro h2 em{font-style:normal;color:var(--blue)}
+.intro p{color:var(--soft);font-size:17px;margin-top:16px;max-width:66ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{display:block;font-size:26px;font-weight:800;color:var(--blue);line-height:1.1;white-space:nowrap}
+.stat span{font-size:13px;color:var(--soft);line-height:1.35;display:block;margin-top:6px}
+/* timeline */
+.tl{position:relative;padding-left:26px;display:grid;gap:22px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.item{position:relative}
+.item::before{content:"";position:absolute;left:-26px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--blue)}
+.ihead{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;align-items:baseline}
+.ihead h3{font-size:18px;font-weight:700}
+.date{font-size:14px;font-weight:600;color:var(--blue);background:var(--blue2);padding:2px 10px;border-radius:6px;white-space:nowrap}
+.org{color:var(--soft);font-weight:500;margin-top:2px;font-size:15px}
+.item ul{margin:10px 0 0;padding-left:18px;color:var(--soft);display:grid;gap:6px;font-size:15px}
+/* projects */
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pc{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);transition:box-shadow .2s,transform .2s}
+.pc:hover{box-shadow:0 12px 28px -16px rgba(15,35,64,.4);transform:translateY(-2px)}
+.pc .th{background:var(--bg2);border-bottom:1px solid var(--line);padding:16px}
+.pc .th svg{width:100%;height:auto;display:block}
+.pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pb h3{font-size:17px;font-weight:700}
+.pb p{color:var(--soft);font-size:14.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);color:var(--soft)}
+.tags span.k{background:var(--blue2);border-color:transparent;color:var(--blue)}
+.pl{margin-top:auto;font-weight:600;font-size:14px;text-decoration:none}
+.pl:hover{text-decoration:underline}
+/* skills */
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 36px}
+.sk{display:grid;gap:6px}
+.sk div{display:flex;justify-content:space-between;font-size:15px;font-weight:600}
+.sk div span{color:var(--soft);font-weight:500;font-size:13px}
+.bar{height:8px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:99px;transform-origin:left;animation:fill 1s ease-out both}
+@keyframes fill{from{transform:scaleX(0)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips span{font-size:13.5px;font-weight:500;padding:6px 12px;border-radius:8px;background:var(--bg2);border:1px solid var(--line)}
+/* edu + certs */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--bg)}
+.box h3{font-size:17px;font-weight:700;margin-top:8px}
+.box p{color:var(--soft);font-size:15px;margin-top:4px}
+.cert{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center}
+.cert .ic{width:44px;height:44px;border-radius:10px;background:var(--blue2);display:grid;place-items:center}
+.cert svg{width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cert h3{margin:0}
+/* contact */
+.cta{background:var(--navy);color:#fff;border-radius:18px;padding:clamp(24px,3.5vw,36px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.cta h2{font-size:clamp(24px,2.8vw,30px);font-weight:800}
+.cta p{color:#b9c7dd;margin-top:10px}
+.cta .btns{gap:10px}
+.copyrow{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--navy2);border-radius:10px;padding:8px 8px 8px 14px;font-size:14px}
+.copyrow span{overflow-wrap:anywhere}
+.copy{min-height:36px;padding:0 14px;border:0;border-radius:8px;background:#fff;color:var(--navy);font:600 13px Inter,sans-serif;cursor:pointer;flex:none}
+footer{color:var(--soft);font-size:13px;padding-top:24px}
+@media(prefers-reduced-motion:reduce){.bar i{animation:none}.pc{transition:none}html{scroll-behavior:auto}}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;padding:28px max(5vw,16px)}.snav{display:flex;flex-wrap:wrap;gap:4px}.btns{grid-template-columns:repeat(2,minmax(0,1fr))}.info{grid-template-columns:repeat(2,minmax(0,1fr))}main{max-width:none}}
+@media(max-width:640px){.pgrid,.sgrid,.two,.cta{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:minmax(0,1fr)}.photo{width:120px;height:120px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="photo" id="photo"><img src="photo.jpg" alt="Photo of M Ferdoune" id="pimg"><span class="ini">MF</span></div>
+  <div class="who">
+    <h1>M Ferdoune</h1>
+    <p class="t">Data Analyst · Power BI Developer</p>
+    <span class="otw"><i></i>Open to work</span>
+  </div>
+  <ul class="info">
+    <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:mferdoune@gmail.com">mferdoune@gmail.com</a></li>
+    <li><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a href="tel:+919585414047">+91 95854 14047</a></li>
+    <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Bengaluru, Karnataka, India</span></li>
+    <li><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><a href="https://www.linkedin.com/in/ferdoune-m" target="_blank" rel="noopener">linkedin.com/in/ferdoune-m</a></li>
+    <li><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.5 2.5 5.5 2.8 5.5 2.8a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.2c0 4.6 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"/></svg><a href="https://github.com/mferdoune-cmyk" target="_blank" rel="noopener">github.com/mferdoune-cmyk</a></li>
+  </ul>
+  <div class="btns">
+    <a class="sbtn" href="https://drive.google.com/file/d/1p4y5DgyMcr2fe7AsY0K4CDHry6PWHHgr/view" target="_blank" rel="noopener">Download resume</a>
+    <a class="sbtn o" href="mailto:mferdoune@gmail.com">Email me</a>
+  </div>
+  <nav class="snav" id="snav">
+    <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </nav>
+</aside>
+
+<main>
+  <section class="intro" id="about">
+    <h2>I turn business data into <em>clear dashboards and decisions</em>.</h2>
+    <p>I'm an M.Sc. Artificial Intelligence and Data Science graduate with 6 months of internship experience as a Data Analyst Consultant Intern at Rubixe. I analysed 32,000+ customer service records and built interactive Power BI dashboards on customer satisfaction, call trends and response times. I work with SQL, Power BI, Excel, DAX and Power Query, and have project experience in Customer Experience, HR Analytics and Supply Chain.</p>
+    <p>I'm looking for an entry-level <strong>Data Analyst</strong> or <strong>Power BI Developer</strong> role in Bengaluru, Chennai, Hyderabad or Mumbai, on-site, hybrid or remote.</p>
+    <div class="stats">
+      <div class="stat"><b>32K+</b><span>Customer service records analysed</span></div>
+      <div class="stat"><b>6 months</b><span>Data Analyst internship at Rubixe</span></div>
+      <div class="stat"><b>4</b><span>Projects in Power BI and SQL</span></div>
+      <div class="stat"><b>2</b><span>Data Analyst certifications</span></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sh"><span><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><h2>Experience</h2></div>
+    <div class="tl">
+      <div class="item">
+        <div class="ihead"><h3>Data Analyst Consultant Intern</h3><span class="date">Dec 2025 – Jun 2026</span></div>
+        <p class="org">Rubixe (Think Ahead Innovations Pvt Ltd) · Bengaluru, India</p>
+        <ul>
+          <li>Worked on analytics assignments across Customer Experience, HR Analytics and Supply Chain domains.</li>
+          <li>Prepared datasets and developed Power BI dashboards using DAX, Power Query and Excel.</li>
+          <li>Capstone project: analysed 32,000+ customer service records on satisfaction, sentiment, call volumes, response times and channels.</li>
+          <li>Presented findings through visual reports and project deliverables.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sh"><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 16v-4M12 16V8M17 16v-6"/></svg></span><h2>Projects</h2></div>
+    <div class="pgrid" id="plist"></div>
+  </section>
+
+  <section id="skills">
+    <div class="sh"><span><svg viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></span><h2>Skills</h2></div>
+    <div class="sgrid" id="slist"></div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section id="education">
+    <div class="sh"><span><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></span><h2>Education and certifications</h2></div>
+    <div class="two">
+      <div class="box"><span class="date">2024 – 2026</span><h3>M.Sc. Artificial Intelligence and Data Science</h3><p>Karunya Institute of Technology and Sciences, Coimbatore · CGPA 7.81</p></div>
+      <div class="box"><span class="date">2021 – 2024</span><h3>B.Sc. Computer Science (AI and Data Analytics)</h3><p>Sri Ramachandra Institute of Engineering and Technology, Chennai</p></div>
+      <div class="box cert"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m9 14-2 7 5-3 5 3-2-7"/></svg></span><div><h3>IABAC® Certified Data Analyst (CDA)</h3><p>International Association of Business Analytics Certification · 2026</p></div></div>
+      <div class="box cert"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m9 14-2 7 5-3 5 3-2-7"/></svg></span><div><h3>Certified Data Analyst</h3><p>DataMites Global Institute for Data Science · 2026</p></div></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="cta">
+      <div>
+        <h2>Let's talk about your Data Analyst role</h2>
+        <p>I'd be glad to walk you through my dashboards and share how I can help your team. Email or call me, or message me on LinkedIn.</p>
+      </div>
+      <div class="btns" style="grid-template-columns:minmax(0,1fr)">
+        <div class="copyrow"><span>mferdoune@gmail.com</span><button class="copy" data-v="mferdoune@gmail.com">Copy</button></div>
+        <div class="copyrow"><span style="white-space:nowrap">+91 95854 14047</span><button class="copy" data-v="+91 9585414047">Copy</button></div>
+        <a class="sbtn" href="https://drive.google.com/file/d/1p4y5DgyMcr2fe7AsY0K4CDHry6PWHHgr/view" target="_blank" rel="noopener">Download resume</a>
+      </div>
+    </div>
+    <footer>© 2026 M Ferdoune · Data Analyst · Bengaluru, India</footer>
+  </section>
+</main>
+</div>
+
+<script>
+{
+  const ph=document.getElementById('photo'), im=document.getElementById('pimg');
+  const fail=()=>ph.classList.add('noimg');
+  im.addEventListener('error',fail);
+  if(im.complete && !im.naturalWidth) fail();
+
+  const frame=(inner)=>`<svg viewBox="0 0 320 150" aria-hidden="true"><rect x="1" y="1" width="318" height="148" rx="10" fill="var(--bg)" stroke="var(--line)"/><rect x="1" y="1" width="318" height="24" rx="10" fill="var(--navy)"/><rect x="1" y="14" width="318" height="11" fill="var(--navy)"/><rect x="12" y="10" width="60" height="6" rx="3" fill="#5b7bb3"/>${[0,1,2].map(i=>`<rect x="${12+i*102}" y="34" width="94" height="28" rx="6" fill="var(--bg2)"/><rect x="${20+i*102}" y="42" width="${36+i*6}" height="7" rx="3" fill="${i?'var(--ink)':'var(--blue)'}"/><rect x="${20+i*102}" y="53" width="48" height="4" rx="2" fill="var(--line)"/>`).join('')}${inner}</svg>`;
+  const art={
+    csat:frame(`<g transform="translate(52 106)"><circle r="30" fill="none" stroke="var(--line)" stroke-width="12"/><circle r="30" fill="none" stroke="var(--blue)" stroke-width="12" stroke-dasharray="120 189" transform="rotate(-90)"/><circle r="30" fill="none" stroke="var(--navy2)" stroke-width="12" stroke-dasharray="40 189" stroke-dashoffset="-120" transform="rotate(-90)"/></g>${[0,1,2,3].map(i=>`<rect x="104" y="${76+i*16}" width="${[200,160,180,120][i]}" height="9" rx="3" fill="${i?'#94a3b8':'var(--blue)'}"/>`).join('')}`),
+    hr:frame([...Array(9)].map((_,i)=>{const h=[30,48,38,62,44,70,54,40,58][i];return `<rect x="${14+i*34}" y="${140-h}" width="22" height="${h}" rx="3" fill="${i===5?'var(--blue)':'#94a3b8'}"/>`}).join('')),
+    supply:frame(`<path d="M12 140V116C50 110 70 88 104 94S166 76 200 80S270 64 308 68V140Z" fill="var(--blue2)"/><path d="M12 116C50 110 70 88 104 94S166 76 200 80S270 64 308 68" fill="none" stroke="var(--blue)" stroke-width="3"/><circle cx="308" cy="68" r="5" fill="var(--blue)"/>`),
+    sql:`<svg viewBox="0 0 320 150" aria-hidden="true"><rect x="1" y="1" width="318" height="148" rx="10" fill="#0f2340"/><g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12.5" fill="#d6e0f0"><text x="18" y="34"><tspan fill="#7aa2ff">SELECT</tspan> d.name, <tspan fill="#7aa2ff">SUM</tspan>(m.revenue)</text><text x="18" y="56"><tspan fill="#7aa2ff">FROM</tspan> movies m</text><text x="18" y="78"><tspan fill="#7aa2ff">JOIN</tspan> directors d <tspan fill="#7aa2ff">ON</tspan> …</text><text x="18" y="100"><tspan fill="#7aa2ff">GROUP BY</tspan> d.name</text><text x="18" y="122"><tspan fill="#7aa2ff">ORDER BY</tspan> 2 <tspan fill="#7aa2ff">DESC</tspan> <tspan fill="#7aa2ff">LIMIT</tspan> 1;</text></g></svg>`
+  };
+  const P=[
+    {k:'csat',t:'Customer Satisfaction (CSAT) Analytics',tag:['Capstone','Power BI','DAX','Power Query'],d:'Analysed 32,000+ customer service records covering satisfaction, sentiment, call volumes, response times and channels. Built Power BI visuals for call trends, state-wise comparisons, enquiry reasons and response-time metrics, and documented service improvements in a project presentation.'},
+    {k:'hr',t:'HR Analytics Dashboard',tag:['Power BI','DAX','Power Query'],d:'Interactive dashboard on workforce trends, employee demographics, hiring patterns and organisational performance, with KPIs to support data-driven HR decisions.'},
+    {k:'supply',t:'Supply Chain Analysis',tag:['Power BI','DAX','Power Query'],d:'Multi-page report on revenue, inventory, supplier performance, logistics and transportation, manufacturing and quality metrics, built to monitor supply chain KPIs.'},
+    {k:'sql',t:'IMDb Movies SQL Analysis',tag:['MySQL','SQL'],d:'SQL analysis of movie and director data in MySQL Workbench: popularity, revenue, ratings and director performance, using joins, GROUP BY and aggregates to rank the most bankable director.',l:'https://github.com/mferdoune-cmyk/IMDB-Movies-SQL-Analysis'}
+  ];
+  document.getElementById('plist').innerHTML=P.map(p=>`<article class="pc"><div class="th">${art[p.k]}</div><div class="pb"><div class="tags">${p.tag.map((t,i)=>`<span class="${i?'':'k'}">${t}</span>`).join('')}</div><h3>${p.t}</h3><p>${p.d}</p><a class="pl" href="${p.l||'https://github.com/mferdoune-cmyk'}" target="_blank" rel="noopener">${p.l?'View code on GitHub':'More on GitHub'} →</a></div></article>`).join('');
+
+  const S=[['Power BI','Dashboards, reports',88],['DAX and Power Query','Measures, transformation',80],['SQL / MySQL','Joins, aggregation',75],['Microsoft Excel','Pivots, VLOOKUP',85],['Python (Pandas, NumPy)','EDA, data preparation',55],['Data cleaning and EDA','Preparation, KPI reporting',78]];
+  document.getElementById('slist').innerHTML=S.map(([n,s,v])=>`<div class="sk"><div>${n}<span>${s}</span></div><div class="bar" role="img" aria-label="${n}"><i style="width:${v}%"></i></div></div>`).join('');
+  document.getElementById('chips').innerHTML=['Power BI','DAX','Power Query','SQL','MySQL Workbench','Python','Pandas','NumPy','Excel','Pivot Tables','VLOOKUP','Conditional Formatting','EDA','Statistics','Data Visualization','KPI Reporting'].map(c=>`<span>${c}</span>`).join('');
+
+  for(const b of document.querySelectorAll('.copy'))b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.v);b.textContent='Copied'}catch(e){b.textContent='Select text'}setTimeout(()=>b.textContent='Copy',1800)});
+
+  const links=[...document.querySelectorAll('#snav a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}},{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(s=>s&&spy.observe(s));
+}
+</script>
+</body>
+</html>
